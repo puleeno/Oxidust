@@ -7,7 +7,7 @@ use crate::state::{AppState, Message, Screen};
 pub fn run() -> iced::Result {
     iced::application(AppState::default, update, view)
         .title("Oxidust")
-        .theme(|_| Theme::Dark)
+        .theme(|_: &AppState| Theme::Dark)
         .run()
 }
 

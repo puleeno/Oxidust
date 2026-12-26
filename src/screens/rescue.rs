@@ -4,7 +4,7 @@ use iced::{Element, Length};
 use crate::state::Message;
 
 pub fn view() -> Element<'static, Message> {
-    container(text(stringify!(rescue))).size(24))
+    container(text("rescue").size(24))
         .width(Length::Fill)
         .height(Length::Fill)
         .center_x(Length::Fill)

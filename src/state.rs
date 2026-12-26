@@ -1,5 +1,6 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Screen {
+
     Dashboard,
     CleanUp,
     SpeedUp,
@@ -8,6 +9,10 @@ pub enum Screen {
     RescueCenter,
     DiskMap,
     AllTools,
+}
+
+impl Default for Screen {
+    fn default() -> Self { Screen::Dashboard }
 }
 
 impl Screen {

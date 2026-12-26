@@ -1,8 +1,9 @@
 use iced::widget::{button, column, container, row, rule, space, text};
 use iced::{Alignment, Border, Color, Element, Length};
 
+use crate::components::logo;
 use crate::state::Message;
-use crate::theme::{Palette, ThemeMode, badge_style};
+use crate::theme::{badge_style, Palette, ThemeMode};
 use crate::types::{BoostMode, Screen};
 
 pub fn view<'a>(
@@ -15,21 +16,9 @@ pub fn view<'a>(
 
     let brand = button(
         row![
-            container(text("B").size(16).color(Color::WHITE))
-                .width(Length::Fixed(30.0))
-                .height(Length::Fixed(30.0))
-                .center_x(Length::Fixed(30.0))
-                .center_y(Length::Fixed(30.0))
-                .style(move |_| container::Style {
-                    background: Some(p.blue.into()),
-                    border: Border {
-                        radius: 6.0.into(),
-                        ..Default::default()
-                    },
-                    ..Default::default()
-                }),
-            text("Auslogics ").size(17).color(p.text),
-            text("BoostSpeed").size(17).color(p.blue),
+            logo::view(),
+            text("Oxi").size(17).color(p.text),
+            text("dust").size(17).color(p.blue),
         ]
         .align_y(Alignment::Center)
         .spacing(4),
@@ -137,7 +126,11 @@ pub fn view<'a>(
                     background: Some(bg.into()),
                     text_color: fg,
                     border: Border {
-                        color: if is_active { p.blue } else { Color::TRANSPARENT },
+                        color: if is_active {
+                            p.blue
+                        } else {
+                            Color::TRANSPARENT
+                        },
                         width: if is_active { 1.0 } else { 0.0 },
                         radius: 4.0.into(),
                     },
@@ -157,5 +150,11 @@ pub fn view<'a>(
             ..Default::default()
         });
 
-    column![title_strip, rule::horizontal(1), nav_strip, rule::horizontal(1)].into()
+    column![
+        title_strip,
+        rule::horizontal(1),
+        nav_strip,
+        rule::horizontal(1)
+    ]
+    .into()
 }

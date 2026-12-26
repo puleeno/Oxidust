@@ -9,7 +9,7 @@ use crate::types::Screen;
 
 pub fn run() -> iced::Result {
     iced::application(AppState::default, AppState::update, view)
-        .title("Auslogics BoostSpeed — Oxidust")
+        .title("Oxidust")
         .theme(|state: &AppState| state.theme_mode.to_iced_theme())
         .window_size((1200.0, 800.0))
         .run()

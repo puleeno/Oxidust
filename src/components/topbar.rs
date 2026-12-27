@@ -17,11 +17,10 @@ pub fn view<'a>(
     let brand = button(
         row![
             logo::view(),
-            text("Oxi").size(17).color(p.text),
-            text("dust").size(17).color(p.blue),
+            row![text("Oxi").size(17).color(p.text), text("dust").size(17).color(p.blue)].spacing(0),
         ]
         .align_y(Alignment::Center)
-        .spacing(4),
+        .spacing(8),
     )
     .style(button::text)
     .on_press(Message::Navigate(Screen::Dashboard));
